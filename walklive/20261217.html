@@ -28,7 +28,7 @@ h1{font-size:100px;margin-bottom:22px}h2{font-size:76px;margin-bottom:32px}
 /* Preview only; never enabled for the default broadcast URL. */
 body.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
 
-header{letter-spacing:2px}#deck{background:linear-gradient(155deg,#102639,#060e18 70%);word-break:keep-all}.quote{font-size:51px;line-height:1.48;background:#132b3c;border-color:#386378}.quote b{color:var(--aqua)}h2{font-size:75px;line-height:1.28}.lead{line-height:1.55}.item small{font-size:34px}#controls{bottom:3%;padding:5px;gap:4px}button{font-size:14px;padding:10px 7px}body{touch-action:manipulation}h2{font-size:71px}.quote{font-size:46px}.lead{font-size:43px}</style>
+header{letter-spacing:2px}#deck{background:linear-gradient(155deg,#102639,#060e18 70%);word-break:keep-all}.quote{font-size:51px;line-height:1.48;background:#132b3c;border-color:#386378}.quote b{color:var(--aqua)}h2{font-size:75px;line-height:1.28}.lead{line-height:1.55}.item small{font-size:34px}#controls{bottom:3%;padding:5px;gap:4px}button{font-size:14px;padding:10px 7px}body{touch-action:pan-y pinch-zoom}h2{font-size:71px}.quote{font-size:46px}.lead{font-size:43px}</style>
 </head>
 <body>
 <div id="stage"><main id="deck" aria-label="Day 18 베어링 초음파 자동 윤활">
@@ -44,26 +44,24 @@ header{letter-spacing:2px}#deck{background:linear-gradient(155deg,#102639,#060e1
 <section class="slide"><p class="eyebrow">DAY 18　/　오늘의 현장 질문</p><h2>우리 공장 송풍기는<br>어떤가요?</h2><p class="lead">최근 정비 기록에서<br>그리스 주입 전후의 측정값을<br>찾아보세요.</p><div class="panel quote"><b>얼마나 넣었나요?</b><br>그 뒤 마찰음은<br>어떻게 달라졌나요?</div></section>
 <div class="dots" id="dots" aria-hidden="true"></div><footer class="footer">AI 현장감독 이동주　·　 FIELDBLY.COM</footer>
 </main></div>
-<nav id="controls" aria-label="슬라이드 제어"><button id="prev">이전</button><button id="next">다음</button><button id="auto">자동</button><button id="hide">숨기기</button><span id="counter"></span></nav>
+<nav id="controls" aria-label="슬라이드 제어"><button id="prev">이전</button><button id="next">다음</button><button id="hide">숨기기</button><span id="counter"></span></nav>
 <script>
 (()=>{
 const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),dots=document.getElementById('dots'),controls=document.getElementById('controls'),q=new URLSearchParams(location.search);
-let index=0,hidden=false,auto=q.get('auto')!=='0',timer; const seconds=Number(q.get('seconds'))||12;
+let index=0,hidden=false;
 function resize(){document.getElementById('stage').style.setProperty('--scale',Math.min(innerWidth/1080,innerHeight/1920));}addEventListener('resize',resize);resize();
-function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.replaceChildren(...slides.map((_,i)=>{let d=document.createElement('i');d.className='dot'+(i===index?' on':'');return d}));deck.classList.toggle('hidden',hidden);document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.getElementById('auto').textContent=auto?'자동 끄기':'자동 켜기';document.getElementById('hide').textContent=hidden?'표시':'숨기기';}
-function schedule(){clearInterval(timer);if(auto&&!hidden)timer=setInterval(()=>step(1,false),Math.max(3,seconds)*1000)}
-function step(n,reset=true){index=(index+n+slides.length)%slides.length;render();if(reset)schedule()}
-function toggleAuto(){auto=!auto;render();schedule()}
+function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.replaceChildren(...slides.map((_,i)=>{let d=document.createElement('i');d.className='dot'+(i===index?' on':'');return d}));deck.classList.toggle('hidden',hidden);document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.getElementById('hide').textContent=hidden?'표시':'숨기기';}
+function step(n){index=(index+n+slides.length)%slides.length;render();}
 function toggleHide(){hidden=!hidden;render();schedule()}
 function toggleControls(){controls.classList.toggle('show')}
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('auto').onclick=toggleAuto;document.getElementById('hide').onclick=toggleHide;
-addEventListener('keydown',e=>{if(e.repeat)return;switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':e.preventDefault();step(1);break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':e.preventDefault();step(-1);break;case 'a':case 'A':toggleAuto();break;case 'b':case 'B':toggleHide();break;case 'c':case 'C':toggleControls();break;case 'Home':index=0;render();schedule();break;}});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('hide').onclick=toggleHide;
+addEventListener('keydown',e=>{if(e.repeat)return;switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':e.preventDefault();step(1);break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':e.preventDefault();step(-1);break;case 'b':case 'B':toggleHide();break;case 'c':case 'C':toggleControls();break;case 'Home':index=0;render();break;}});
 let start;
 addEventListener('pointerdown',e=>{start=e.target.closest('nav')?null:e.clientX});
 addEventListener('pointerup',e=>{if(start==null||e.target.closest('nav'))return;
 let dx=e.clientX-start;start=null;
-if(Math.abs(dx)>35){auto=false;step(dx<0?1:-1)}else toggleControls()});
-if(q.get('preview')==='1')document.body.classList.add('preview');if(q.get('controls')==='1')controls.classList.add('show');render();schedule();
+if(Math.abs(dx)>35){step(dx<0?1:-1)}else toggleControls()});
+if(q.get('preview')==='1')document.body.classList.add('preview');if(q.get('controls')==='1')controls.classList.add('show');render();
 })();
 </script>
 </body>
