@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELDBLY | 아침 테크 라이브 · 2026-12-17</title>
+<style>
+:root{color-scheme:dark;--white:#f7fbff;--aqua:#83f4e7;--line:rgba(208,247,255,.35);--glass:rgba(9,25,42,.55)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}body{font-family:'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',Arial,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden}#deck{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 3px 8px #071421,0 0 16px #071421;transition:opacity .28s}#deck.hidden{opacity:0}header{display:flex;align-items:center;justify-content:center;gap:22px;font-size:34px;font-weight:800;letter-spacing:5px;color:var(--aqua);margin-bottom:45px}header:before,header:after{content:'';height:2px;width:88px;background:var(--aqua);opacity:.75}.slide{display:none}.slide.active{display:block;animation:appear .48s ease both}@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:var(--aqua);font-size:36px;font-weight:800;letter-spacing:4px;margin:0 0 24px}h1{font-size:104px;line-height:1.16;letter-spacing:-5px;margin:0 0 24px;font-weight:900;word-break:keep-all}h2{font-size:78px;line-height:1.2;letter-spacing:-3px;margin:0 0 44px;word-break:keep-all}.lead{font-size:48px;line-height:1.48;font-weight:700;letter-spacing:-1px;margin:0 auto 54px;word-break:keep-all}.panel{background:var(--glass);border:2px solid var(--line);border-radius:36px;padding:36px 34px;box-shadow:0 12px 35px rgba(0,0,0,.14)}.stack{display:grid;gap:24px;text-align:left}.item{display:flex;align-items:center;gap:28px;min-height:140px;padding:26px 30px}.num{flex:none;color:var(--aqua);font-weight:900;font-size:48px;letter-spacing:-2px}.item strong{display:block;font-size:53px;line-height:1.15;letter-spacing:-2px;word-break:keep-all}.item small{display:block;font-size:32px;margin-top:10px;font-weight:600;color:#def2f5;word-break:keep-all}.note{font-size:39px;line-height:1.45;font-weight:700;margin:35px 0 0;color:#f4fcff;word-break:keep-all}.flow{display:grid;gap:0;justify-items:center}.flow .panel{width:790px;padding:27px 20px;font-weight:900;font-size:54px}.arrow{font-size:57px;color:var(--aqua);line-height:1.05;font-weight:900}.quote{font-size:66px;line-height:1.4;font-weight:900;letter-spacing:-3px;padding:46px 32px;word-break:keep-all}.accent{color:var(--aqua)}.steps{display:flex;gap:18px;justify-content:center;align-items:stretch}.steps .panel{flex:1;padding:30px 14px;font-size:40px;font-weight:900;line-height:1.35;word-break:keep-all}.steps .num{display:block;margin-bottom:17px}.footer{margin-top:48px;font-size:30px;font-weight:700;letter-spacing:2px;color:#e8fbff}.dots{display:flex;justify-content:center;gap:15px;margin-top:28px}.dot{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 1px 5px #142b3b}.dot.on{width:42px;border-radius:12px;background:var(--aqua)}#controls{display:none;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);gap:8px;background:#102438e8;padding:12px;border-radius:14px;white-space:nowrap}#controls.show{display:flex}button{background:#214357;color:white;border:1px solid #52778a;padding:12px 16px;border-radius:8px;font:600 16px sans-serif;cursor:pointer}#controls span{align-self:center;padding:0 8px;font:600 14px sans-serif}.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
+@media(prefers-reduced-motion:reduce){.slide.active{animation:none}#deck{transition:none}}
+
+/* Mobile web-widget overlay: the surrounding canvas stays transparent. */
+:root{--glass:#17222f;--line:rgba(204,230,248,.24);--aqua:#8ae8ff}
+html,body{background:transparent!important}
+#deck{left:80px;right:80px;top:50%;height:1360px;padding:48px 55px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#080a0d;border:2px solid rgba(255,255,255,.16);border-radius:38px;box-shadow:none;text-shadow:none}
+#deck.hidden{opacity:0}
+header{flex:none;font-size:30px;letter-spacing:4px;margin-bottom:32px}
+header:before,header:after{width:62px}
+.eyebrow{font-size:30px;letter-spacing:3px;margin-bottom:18px}
+h1{font-size:100px;margin-bottom:22px}h2{font-size:76px;margin-bottom:32px}
+.lead{font-size:46px;margin-bottom:36px}
+.panel{border-radius:25px;box-shadow:none}
+.stack{gap:18px}.item{min-height:132px;padding:22px 24px;gap:20px}.item strong{font-size:49px}.item small{font-size:30px}
+.flow .panel{width:100%;padding:20px;font-size:51px}.arrow{font-size:48px}
+.quote{font-size:62px;padding:34px 25px}
+.steps{gap:12px}.steps .panel{font-size:36px;padding:24px 12px}.steps .num{margin-bottom:12px}
+.footer{margin-top:28px;font-size:27px;letter-spacing:1px}.dots{margin-top:28px}
+/* Preview only; never enabled for the default broadcast URL. */
+body.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
+
+header{letter-spacing:2px}#deck{background:linear-gradient(155deg,#102639,#060e18 70%);word-break:keep-all}.quote{font-size:51px;line-height:1.48;background:#132b3c;border-color:#386378}.quote b{color:var(--aqua)}h2{font-size:75px;line-height:1.28}.lead{line-height:1.55}.item small{font-size:34px}#controls{bottom:3%;padding:5px;gap:4px}button{font-size:14px;padding:10px 7px}body{touch-action:manipulation}h2{font-size:71px}.quote{font-size:46px}.lead{font-size:43px}</style>
+</head>
+<body>
+<div id="stage"><main id="deck" aria-label="Day 18 베어링 초음파 자동 윤활">
+<header>아침 테크 라이브　·　2026.12.17 (목)</header>
+<section class="slide active"><p class="eyebrow">DAY 18　/　송풍기와 펌프</p><h2>베어링에 그리스,<br>얼마나 넣어야 할까?</h2><p class="lead">한겨울 새벽, 송풍기에서<br>평소와 다른 소리가 납니다.</p><div class="panel quote">초음파로 살펴보는<br><b>베어링 자동 윤활</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　겨울철 윤활</p><h2>추워지면 그리스도<br>뻑뻑해집니다</h2><p class="lead">베어링 안에서 그리스가<br>잘 퍼지지 않으면<br>마찰이 커질 수 있어요.</p><div class="panel quote">그렇다면 미리<br><b>더 넣어 두면 될까요?</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　과윤활</p><h2>너무 많이 넣어도<br>열이 납니다</h2><p class="lead">회전하는 부품이 그리스를<br>휘저을 때 저항이 커지고<br>내부 압력도 높아질 수 있어요.</p><div class="panel quote">윤활이 부족할 때와<br><b>어떻게 구분할까요?</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　초음파 센서</p><h2>마찰이 커지면<br>어떤 신호가 날까요?</h2><p class="lead">자료집의 센서 예시는<br>30~40 kHz 대역에서<br>미세한 마찰음을 포착합니다.</p><div class="panel quote">회전수와 부하가 비슷할 때의<br><b>평소 신호와 비교합니다</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　현장 사례 · 자료집 예시</p><h2>2번 송풍기에서<br>신호가 커졌습니다</h2><p class="lead">150마력 집진기 송풍기의<br>부하측 베어링에서 포착한 변화예요.</p><div class="panel quote">평소보다 <b>+12 dB</b><br>이 값만으로는<br>원인을 확정할 수 없어요.</div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　엣지 AI의 역할</p><h2>어디에서 난<br>소리일까요?</h2><p class="lead">옆 감속기의 진동이나<br>배관을 흐르는 유체 소리도<br>센서에 섞일 수 있어요.</p><div class="panel quote">현장의 AI가 운전 조건과<br><b>신호 변화 패턴</b>을 함께 봅니다.</div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　폐루프 자동 윤활</p><h2>주입한 뒤에<br>다시 듣습니다</h2><p class="lead">자료집 속 송풍기는<br>그리스 3 mL를 주입한 뒤<br>초음파 변화를 확인합니다.</p><div class="panel quote"><b>측정 → 정량 주입 → 재측정</b><br>결과에 따라 다음 동작을 정해요.</div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　자동 주입의 한계</p><h2>신호가 계속 높다면?</h2><p class="lead">추가 주입을 보류하고<br>담당자가 다른 원인을 점검합니다.</p><div class="panel quote">설비별 <b>하루 최대 주입량</b>에<br>도달해도 주입을 멈춥니다.</div></section>
+<section class="slide"><p class="eyebrow">DAY 18　/　오늘의 현장 질문</p><h2>우리 공장 송풍기는<br>어떤가요?</h2><p class="lead">최근 정비 기록에서<br>그리스 주입 전후의 측정값을<br>찾아보세요.</p><div class="panel quote"><b>얼마나 넣었나요?</b><br>그 뒤 마찰음은<br>어떻게 달라졌나요?</div></section>
+<div class="dots" id="dots" aria-hidden="true"></div><footer class="footer">AI 현장감독 이동주　·　 FIELDBLY.COM</footer>
+</main></div>
+<nav id="controls" aria-label="슬라이드 제어"><button id="prev">이전</button><button id="next">다음</button><button id="auto">자동</button><button id="hide">숨기기</button><span id="counter"></span></nav>
+<script>
+(()=>{
+const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),dots=document.getElementById('dots'),controls=document.getElementById('controls'),q=new URLSearchParams(location.search);
+let index=0,hidden=false,auto=q.get('auto')!=='0',timer; const seconds=Number(q.get('seconds'))||12;
+function resize(){document.getElementById('stage').style.setProperty('--scale',Math.min(innerWidth/1080,innerHeight/1920));}addEventListener('resize',resize);resize();
+function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.replaceChildren(...slides.map((_,i)=>{let d=document.createElement('i');d.className='dot'+(i===index?' on':'');return d}));deck.classList.toggle('hidden',hidden);document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.getElementById('auto').textContent=auto?'자동 끄기':'자동 켜기';document.getElementById('hide').textContent=hidden?'표시':'숨기기';}
+function schedule(){clearInterval(timer);if(auto&&!hidden)timer=setInterval(()=>step(1,false),Math.max(3,seconds)*1000)}
+function step(n,reset=true){index=(index+n+slides.length)%slides.length;render();if(reset)schedule()}
+function toggleAuto(){auto=!auto;render();schedule()}
+function toggleHide(){hidden=!hidden;render();schedule()}
+function toggleControls(){controls.classList.toggle('show')}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('auto').onclick=toggleAuto;document.getElementById('hide').onclick=toggleHide;
+addEventListener('keydown',e=>{if(e.repeat)return;switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':e.preventDefault();step(1);break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':e.preventDefault();step(-1);break;case 'a':case 'A':toggleAuto();break;case 'b':case 'B':toggleHide();break;case 'c':case 'C':toggleControls();break;case 'Home':index=0;render();schedule();break;}});
+let start;
+addEventListener('pointerdown',e=>{start=e.target.closest('nav')?null:e.clientX});
+addEventListener('pointerup',e=>{if(start==null||e.target.closest('nav'))return;
+let dx=e.clientX-start;start=null;
+if(Math.abs(dx)>35){auto=false;step(dx<0?1:-1)}else toggleControls()});
+if(q.get('preview')==='1')document.body.classList.add('preview');if(q.get('controls')==='1')controls.classList.add('show');render();schedule();
+})();
+</script>
+</body>
+</html>
