@@ -1,77 +1,68 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIELDBLY | Mobile Walking Live</title>
-<style>
-:root{color-scheme:dark;--white:#f7fbff;--aqua:#83f4e7;--line:rgba(208,247,255,.35);--glass:rgba(9,25,42,.55)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}body{font-family:'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',Arial,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden}#deck{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 3px 8px #071421,0 0 16px #071421;transition:opacity .28s}#deck.hidden{opacity:0}header{display:flex;align-items:center;justify-content:center;gap:22px;font-size:34px;font-weight:800;letter-spacing:5px;color:var(--aqua);margin-bottom:45px}header:before,header:after{content:'';height:2px;width:88px;background:var(--aqua);opacity:.75}.slide{display:none}.slide.active{display:block;animation:appear .48s ease both}@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:var(--aqua);font-size:36px;font-weight:800;letter-spacing:4px;margin:0 0 24px}h1{font-size:104px;line-height:1.16;letter-spacing:-5px;margin:0 0 24px;font-weight:900;word-break:keep-all}h2{font-size:78px;line-height:1.2;letter-spacing:-3px;margin:0 0 44px;word-break:keep-all}.lead{font-size:48px;line-height:1.48;font-weight:700;letter-spacing:-1px;margin:0 auto 54px;word-break:keep-all}.panel{background:var(--glass);border:2px solid var(--line);border-radius:36px;padding:36px 34px;box-shadow:0 12px 35px rgba(0,0,0,.14)}.stack{display:grid;gap:24px;text-align:left}.item{display:flex;align-items:center;gap:28px;min-height:140px;padding:26px 30px}.num{flex:none;color:var(--aqua);font-weight:900;font-size:48px;letter-spacing:-2px}.item strong{display:block;font-size:53px;line-height:1.15;letter-spacing:-2px;word-break:keep-all}.item small{display:block;font-size:32px;margin-top:10px;font-weight:600;color:#def2f5;word-break:keep-all}.note{font-size:39px;line-height:1.45;font-weight:700;margin:35px 0 0;color:#f4fcff;word-break:keep-all}.flow{display:grid;gap:0;justify-items:center}.flow .panel{width:790px;padding:27px 20px;font-weight:900;font-size:54px}.arrow{font-size:57px;color:var(--aqua);line-height:1.05;font-weight:900}.quote{font-size:66px;line-height:1.4;font-weight:900;letter-spacing:-3px;padding:46px 32px;word-break:keep-all}.accent{color:var(--aqua)}.steps{display:flex;gap:18px;justify-content:center;align-items:stretch}.steps .panel{flex:1;padding:30px 14px;font-size:40px;font-weight:900;line-height:1.35;word-break:keep-all}.steps .num{display:block;margin-bottom:17px}.footer{margin-top:48px;font-size:30px;font-weight:700;letter-spacing:2px;color:#e8fbff}.dots{display:flex;justify-content:center;gap:15px;margin-top:28px}.dot{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 1px 5px #142b3b}.dot.on{width:42px;border-radius:12px;background:var(--aqua)}#controls{display:none;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);gap:8px;background:#102438e8;padding:12px;border-radius:14px;white-space:nowrap}#controls.show{display:flex}button{background:#214357;color:white;border:1px solid #52778a;padding:12px 16px;border-radius:8px;font:600 16px sans-serif;cursor:pointer}#controls span{align-self:center;padding:0 8px;font:600 14px sans-serif}.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
-@media(prefers-reduced-motion:reduce){.slide.active{animation:none}#deck{transition:none}}
-
-/* Mobile web-widget overlay: the surrounding canvas stays transparent. */
-:root{--glass:#17222f;--line:rgba(204,230,248,.24);--aqua:#8ae8ff}
-html,body{background:transparent!important}
-#deck{left:80px;right:80px;top:50%;height:1360px;padding:48px 55px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#080a0d;border:2px solid rgba(255,255,255,.16);border-radius:38px;box-shadow:none;text-shadow:none}
-#deck.hidden{opacity:0}
-header{flex:none;font-size:30px;letter-spacing:4px;margin-bottom:32px}
-header:before,header:after{width:62px}
-.eyebrow{font-size:30px;letter-spacing:3px;margin-bottom:18px}
-h1{font-size:100px;margin-bottom:22px}h2{font-size:76px;margin-bottom:32px}
-.lead{font-size:46px;margin-bottom:36px}
-.panel{border-radius:25px;box-shadow:none}
-.stack{gap:18px}.item{min-height:132px;padding:22px 24px;gap:20px}.item strong{font-size:49px}.item small{font-size:30px}
-.flow .panel{width:100%;padding:20px;font-size:51px}.arrow{font-size:48px}
-.quote{font-size:62px;padding:34px 25px}
-.steps{gap:12px}.steps .panel{font-size:36px;padding:24px 12px}.steps .num{margin-bottom:12px}
-.footer{margin-top:28px;font-size:27px;letter-spacing:1px}.dots{margin-top:28px}
-/* Preview only; never enabled for the default broadcast URL. */
-body.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldbly Walking Live</title>
+  <style>
+    html,body { margin:0; width:100%; height:100%; background:transparent; }
+    body { color:#fff; font-family:system-ui,sans-serif; }
+    #status { display:none; position:fixed; top:12px; left:12px; right:12px; padding:14px; max-width:440px; background:rgba(20,24,32,.88); border-radius:10px; line-height:1.5; font-size:15px; }
+    #status.visible { display:block; }
+    #status p { margin:0 0 8px; }
+    button { font:inherit; padding:6px 12px; border:0; border-radius:6px; cursor:pointer; }
+  </style>
 </head>
 <body>
-<div id="stage"><main id="deck" aria-label="AI 직원 프레젠테이션">
-<header>FIELDBLY · AI LAB</header>
-<section class="slide active">
-<p class="eyebrow">WALKING LIVE / 01</p>
-<h1>AI 직원의<br><span class="accent">시대</span></h1>
-<p class="lead">질문에 답하는 AI에서<br>업무를 수행하는 AI로</p>
-<div class="panel quote">AI에게 무엇을<br><span class="accent">맡길 수 있을까?</span></div>
-</section>
-<section class="slide">
-<p class="eyebrow">AI AGENT / 02</p><h2>AI 직원의<br>세 가지 역할</h2>
-<div class="stack"><div class="panel item"><span class="num">01</span><div><strong>자료 조사</strong><small>정보 수집 · 핵심 정리</small></div></div><div class="panel item"><span class="num">02</span><div><strong>콘텐츠 제작</strong><small>문서 · 이미지 · 대본</small></div></div><div class="panel item"><span class="num">03</span><div><strong>업무 자동화</strong><small>반복 작업 · 결과 전달</small></div></div></div>
-</section>
-<section class="slide">
-<p class="eyebrow">WORKFLOW / 03</p><h2>AI는 어떻게<br>일하는가?</h2>
-<div class="flow"><div class="panel">목표 설정</div><div class="arrow">↓</div><div class="panel">자료 수집 · 판단</div><div class="arrow">↓</div><div class="panel">도구 활용 · 실행</div><div class="arrow">↓</div><div class="panel">사람의 검토</div></div>
-</section>
-<section class="slide">
-<p class="eyebrow">FIELD PRACTICE / 04</p><h2>기업 홍보에<br>적용한다면?</h2>
-<div class="stack"><div class="panel item"><span class="num">01</span><div><strong>제품 정보 입력</strong><small>특징 · 고객 · 활용 사례</small></div></div><div class="panel item"><span class="num">02</span><div><strong>홍보 초안 제작</strong><small>블로그 · 영상 대본</small></div></div><div class="panel item"><span class="num">03</span><div><strong>검토 후 게시</strong><small>사실 확인 · 최종 승인</small></div></div></div>
-</section>
-<section class="slide">
-<p class="eyebrow">TAKEAWAY / 05</p><h2>오늘부터<br>한 가지씩</h2><div class="steps"><div class="panel"><span class="num">01</span>반복 업무<br>찾기</div><div class="panel"><span class="num">02</span>AI에게<br>맡기기</div><div class="panel"><span class="num">03</span>결과<br>검증하기</div></div><p class="note">작은 자동화부터 시작하자.</p>
-</section>
-<div class="dots" id="dots" aria-hidden="true"></div><footer class="footer">AI 현장감독 · FIELDBLY.COM</footer>
-</main></div>
-<nav id="controls" aria-label="슬라이드 제어"><button id="prev">이전</button><button id="next">다음</button><button id="auto">자동</button><button id="hide">숨기기</button><span id="counter"></span></nav>
-<script>
-(()=>{
-const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),dots=document.getElementById('dots'),controls=document.getElementById('controls'),q=new URLSearchParams(location.search);
-let index=0,hidden=false,auto=q.get('auto')!=='0',timer; const seconds=Number(q.get('seconds'))||12;
-function resize(){document.getElementById('stage').style.setProperty('--scale',Math.min(innerWidth/1080,innerHeight/1920));}addEventListener('resize',resize);resize();
-function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.replaceChildren(...slides.map((_,i)=>{let d=document.createElement('i');d.className='dot'+(i===index?' on':'');return d}));deck.classList.toggle('hidden',hidden);document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.getElementById('auto').textContent=auto?'자동 끄기':'자동 켜기';document.getElementById('hide').textContent=hidden?'표시':'숨기기';}
-function schedule(){clearInterval(timer);if(auto&&!hidden)timer=setInterval(()=>step(1,false),Math.max(3,seconds)*1000)}
-function step(n,reset=true){index=(index+n+slides.length)%slides.length;render();if(reset)schedule()}
-function toggleAuto(){auto=!auto;render();schedule()}
-function toggleHide(){hidden=!hidden;render();schedule()}
-function toggleControls(){controls.classList.toggle('show')}
-document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('auto').onclick=toggleAuto;document.getElementById('hide').onclick=toggleHide;
-addEventListener('keydown',e=>{if(e.repeat)return;switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':e.preventDefault();step(1);break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':e.preventDefault();step(-1);break;case 'a':case 'A':toggleAuto();break;case 'b':case 'B':toggleHide();break;case 'c':case 'C':toggleControls();break;case 'Home':index=0;render();schedule();break;}});
-if(q.get('preview')==='1')document.body.classList.add('preview');if(q.get('controls')==='1')controls.classList.add('show');render();schedule();
-})();
-</script>
+  <div id="status" role="status"><p id="message"></p><button id="retry" type="button">다시 확인</button></div>
+  <noscript>날짜별 프레젠테이션을 열려면 JavaScript를 활성화해 주세요.</noscript>
+  <script>
+    (() => {
+      'use strict';
+      const status = document.getElementById('status');
+      const message = document.getElementById('message');
+      const retry = document.getElementById('retry');
+      const original = new URL(window.location.href);
+      const dateFormatter = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      function koreanDate() {
+        const parts = Object.fromEntries(dateFormatter.formatToParts(new Date()).map(p => [p.type,p.value]));
+        return parts.year + parts.month + parts.day;
+      }
+      async function openToday() {
+        status.classList.remove('visible');
+        retry.disabled = true;
+        const date = koreanDate();
+        const target = new URL('walking-live/' + date + '.html', original);
+        target.search = original.search;
+        target.hash = original.hash;
+        const probe = new URL(target);
+        probe.searchParams.set('_fieldbly_check', String(Date.now()));
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(probe.href, { cache:'no-store', signal:controller.signal });
+          if (!response.ok) {
+            message.textContent = response.status === 404
+              ? date + ' 날짜의 방송 프레젠테이션이 아직 등록되지 않았습니다.'
+              : '프레젠테이션을 확인할 수 없습니다. (HTTP ' + response.status + ')';
+            status.classList.add('visible');
+            return;
+          }
+          window.location.replace(target.href);
+        } catch (error) {
+          message.textContent = '프레젠테이션을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.';
+          status.classList.add('visible');
+        } finally {
+          clearTimeout(timeout);
+          retry.disabled = false;
+        }
+      }
+      retry.addEventListener('click', openToday);
+      openToday();
+    })();
+  </script>
 </body>
 </html>
