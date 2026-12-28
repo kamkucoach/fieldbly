@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIELDBLY | 아침 테크 라이브 · 2026-12-29</title>
+<style>
+:root{color-scheme:dark;--white:#f7fbff;--aqua:#83f4e7;--line:rgba(208,247,255,.35);--glass:rgba(9,25,42,.55)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important}body{font-family:'Malgun Gothic','맑은 고딕','Noto Sans CJK KR',Arial,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;overflow:hidden}#deck{position:absolute;left:70px;right:70px;top:50%;transform:translateY(-50%);text-align:center;text-shadow:0 3px 8px #071421,0 0 16px #071421;transition:opacity .28s}#deck.hidden{opacity:0}header{display:flex;align-items:center;justify-content:center;gap:22px;font-size:34px;font-weight:800;letter-spacing:5px;color:var(--aqua);margin-bottom:45px}header:before,header:after{content:'';height:2px;width:88px;background:var(--aqua);opacity:.75}.slide{display:none}.slide.active{display:block;animation:appear .48s ease both}@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}.eyebrow{color:var(--aqua);font-size:36px;font-weight:800;letter-spacing:4px;margin:0 0 24px}h1{font-size:104px;line-height:1.16;letter-spacing:-5px;margin:0 0 24px;font-weight:900;word-break:keep-all}h2{font-size:72px;line-height:1.2;letter-spacing:-3px;margin:0 0 44px;word-break:keep-all}.lead{font-size:48px;line-height:1.48;font-weight:700;letter-spacing:-1px;margin:0 auto 54px;word-break:keep-all}.panel{background:var(--glass);border:2px solid var(--line);border-radius:36px;padding:36px 34px;box-shadow:0 12px 35px rgba(0,0,0,.14)}.stack{display:grid;gap:24px;text-align:left}.item{display:flex;align-items:center;gap:28px;min-height:140px;padding:26px 30px}.num{flex:none;color:var(--aqua);font-weight:900;font-size:48px;letter-spacing:-2px}.item strong{display:block;font-size:53px;line-height:1.15;letter-spacing:-2px;word-break:keep-all}.item small{display:block;font-size:32px;margin-top:10px;font-weight:600;color:#def2f5;word-break:keep-all}.note{font-size:39px;line-height:1.45;font-weight:700;margin:35px 0 0;color:#f4fcff;word-break:keep-all}.flow{display:grid;gap:0;justify-items:center}.flow .panel{width:790px;padding:27px 20px;font-weight:900;font-size:54px}.arrow{font-size:57px;color:var(--aqua);line-height:1.05;font-weight:900}.quote b{color:var(--aqua)}.quote{font-size:57px;line-height:1.4;font-weight:900;letter-spacing:-3px;padding:46px 32px;word-break:keep-all}.accent{color:var(--aqua)}.steps{display:flex;gap:18px;justify-content:center;align-items:stretch}.steps .panel{flex:1;padding:30px 14px;font-size:40px;font-weight:900;line-height:1.35;word-break:keep-all}.steps .num{display:block;margin-bottom:17px}.footer{margin-top:48px;font-size:30px;font-weight:700;letter-spacing:2px;color:#e8fbff}.dots{display:flex;justify-content:center;gap:15px;margin-top:28px}.dot{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 1px 5px #142b3b}.dot.on{width:42px;border-radius:12px;background:var(--aqua)}#controls{display:none;position:absolute;bottom:32px;left:50%;transform:translateX(-50%);gap:8px;background:#102438e8;padding:12px;border-radius:14px;white-space:nowrap}#controls.show{display:flex}button{background:#214357;color:white;border:1px solid #52778a;padding:12px 16px;border-radius:8px;font:600 16px sans-serif;cursor:pointer}#controls span{align-self:center;padding:0 8px;font:600 14px sans-serif}.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
+@media(prefers-reduced-motion:reduce){.slide.active{animation:none}#deck{transition:none}}
+
+/* Mobile web-widget overlay: the surrounding canvas stays transparent. */
+:root{--glass:#17222f;--line:rgba(204,230,248,.24);--aqua:#8ae8ff}
+html,body{background:transparent!important}
+#deck{left:80px;right:80px;top:50%;height:1360px;padding:48px 55px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#080a0d;border:2px solid rgba(255,255,255,.16);border-radius:38px;box-shadow:none;text-shadow:none}
+#deck.hidden{opacity:0}
+header{flex:none;font-size:30px;letter-spacing:4px;margin-bottom:32px}
+header:before,header:after{width:62px}
+.eyebrow{font-size:30px;letter-spacing:3px;margin-bottom:18px}
+h1{font-size:100px;margin-bottom:22px}h2{font-size:76px;margin-bottom:32px}
+.lead{font-size:46px;margin-bottom:36px}
+.panel{border-radius:25px;box-shadow:none}
+.stack{gap:18px}.item{min-height:132px;padding:22px 24px;gap:20px}.item strong{font-size:49px}.item small{font-size:30px}
+.flow .panel{width:100%;padding:20px;font-size:51px}.arrow{font-size:48px}
+.quote{font-size:62px;padding:34px 25px}
+.steps{gap:12px}.steps .panel{font-size:36px;padding:24px 12px}.steps .num{margin-bottom:12px}
+.footer{margin-top:28px;font-size:27px;letter-spacing:1px}.dots{margin-top:28px}
+/* Preview only; never enabled for the default broadcast URL. */
+body.preview{background:linear-gradient(145deg,#80aeb5,#527d69 48%,#304e46)!important}
+
+header{letter-spacing:2px}#deck{background:linear-gradient(155deg,#102639,#060e18 70%);word-break:keep-all}.quote{font-size:51px;line-height:1.48;background:#132b3c;border-color:#386378}.quote b{color:var(--aqua)}h2{font-size:75px;line-height:1.28}.lead{line-height:1.55}.item small{font-size:34px}#controls{bottom:3%;padding:5px;gap:4px}button{font-size:14px;padding:10px 7px}body{touch-action:pan-y pinch-zoom}h2{font-size:71px}.quote{font-size:46px}.lead{font-size:43px}</style>
+</head>
+<body>
+<div id="stage"><main id="deck" aria-label="Day 19 지붕형 태양광 직류 아크">
+<header>아침 테크 라이브　·　2026.12.29 (화)</header>
+<section class="slide active"><p class="eyebrow">DAY 19　/　지붕형 태양광</p><h2>발전량은 정상인데<br>왜 경보가 울릴까?</h2><p class="lead">공장 지붕 태양광 인버터에<br>‘DC 아크’ 경보가 떴습니다.</p><div class="panel quote">발전량 그래프에 안 보이는<br><b>전류의 작은 흔들림</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　현장 예시</p><h2>오전 10시 12분<br>2호기에서 경보 발생</h2><p class="lead">어제와 오늘, 같은 인버터에서<br>아크 경보가 두 번 떴습니다.</p><div class="panel quote">담당자에게 어떤 기록을<br><b>보여 주면 좋을까요?</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　직류 아크</p><h2>전기가 틈을 건너면<br>열이 생깁니다</h2><p class="lead">연결부의 접촉이 나빠지면<br>작은 틈으로 전류가 흐르며<br>방전이 이어질 수 있습니다.</p><div class="panel quote">이 방전이 <b>아크</b>입니다.<br>주변이 과열될 수 있어요.</div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　두 가지 관찰 방법</p><h2>하루 발전량과<br>순간 전류의 차이</h2><p class="lead">발전량은 일정 시간 동안<br>생산한 전기의 양입니다.</p><div class="panel quote">짧은 순간의 전류 변화는<br><b>합계에 묻힐 수 있어요.</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　센서가 보는 신호</p><h2>직류에 섞인 잡음도<br>단서가 됩니다</h2><p class="lead">아크가 생기면 직류 전류에<br>여러 주파수의 잡음이<br>섞일 수 있습니다.</p><div class="panel quote">그런데 <b>인버터 자체</b>도<br>잡음을 만듭니다.</div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　감지의 어려움</p><h2>같은 아크도 다르게<br>보일 수 있습니다</h2><p class="lead">신호가 모듈과 배선을 지나며<br>일부 주파수 성분이<br>약해질 수 있습니다.</p><div class="panel quote"><b>잡음의 크기 하나</b>로<br>원인을 단정하기 어렵죠.</div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　보호장치</p><h2>아크를 감지하면<br>누가 차단할까요?</h2><p class="lead">아크 고장 차단기(AFCI)는<br>설계된 보호 범위에서<br>아크를 감지하고 차단합니다.</p><div class="panel quote">어디까지 차단되는지는<br><b>기기와 설계에 따라 달라요.</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　AI 활용 예시</p><h2>AI에게 경보 기록을<br>정리해 달라고 하면?</h2><p class="lead">날짜와 인버터 번호별로<br>반복된 경보를 묶고<br>점검 이력과 대조합니다.</p><div class="panel quote"><b>AI는 기록 정리를 돕고</b><br>안전 판단은 전문가가 합니다.</div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　가상 점검 기록</p><h2>2호기 경보 두 건을<br>나란히 놓아 봅시다</h2><p class="lead">12월 28일  11시 40분<br>12월 29일  10시 12분<br>두 건 모두 DC 아크 경보</p><div class="panel quote">같은 기기에서 반복됐지만<br><b>고장 위치는 아직 모릅니다.</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　담당자에게 전달할 내용</p><h2>경보 화면과 기록을<br>함께 전달하세요</h2><p class="lead">발생 시각과 기기 번호<br>경보 코드와 반복 횟수<br>최근 정비 내역</p><div class="panel quote">직접 배선을 만지거나<br><b>임의로 재가동하지 마세요.</b></div></section>
+<section class="slide"><p class="eyebrow">DAY 19　/　오늘의 현장 질문</p><h2>우리 공장의 경보는<br>누가 받나요?</h2><p class="lead">경보를 받은 사람과<br>점검을 맡은 사람이<br>같은 기록을 볼 수 있나요?</p><div class="panel quote">오늘 확인할 한 가지<br><b>점검 담당자 연락처</b></div></section>
+<div class="dots" id="dots" aria-hidden="true"></div><footer class="footer">AI 현장감독 이동주　·　 FIELDBLY.COM</footer>
+</main></div>
+<nav id="controls" aria-label="슬라이드 제어"><button id="prev">이전</button><button id="next">다음</button><button id="hide">숨기기</button><span id="counter"></span></nav>
+<script>
+(()=>{
+const slides=[...document.querySelectorAll('.slide')],deck=document.getElementById('deck'),dots=document.getElementById('dots'),controls=document.getElementById('controls'),q=new URLSearchParams(location.search);
+let index=0,hidden=false;
+function resize(){document.getElementById('stage').style.setProperty('--scale',Math.min(innerWidth/1080,innerHeight/1920));}addEventListener('resize',resize);resize();
+function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===index));dots.replaceChildren(...slides.map((_,i)=>{let d=document.createElement('i');d.className='dot'+(i===index?' on':'');return d}));deck.classList.toggle('hidden',hidden);document.getElementById('counter').textContent=`${index+1} / ${slides.length}`;document.getElementById('hide').textContent=hidden?'표시':'숨기기';}
+function step(n){index=(index+n+slides.length)%slides.length;render();}
+function toggleHide(){hidden=!hidden;render()}
+function toggleControls(){controls.classList.toggle('show')}
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);document.getElementById('hide').onclick=toggleHide;
+addEventListener('keydown',e=>{if(e.repeat)return;switch(e.key){case 'ArrowRight':case 'ArrowDown':case 'PageDown':case ' ':e.preventDefault();step(1);break;case 'ArrowLeft':case 'ArrowUp':case 'PageUp':e.preventDefault();step(-1);break;case 'b':case 'B':toggleHide();break;case 'c':case 'C':toggleControls();break;case 'Home':index=0;render();break;}});
+let start;
+addEventListener('pointerdown',e=>{start=e.target.closest('nav')?null:e.clientX});
+addEventListener('pointerup',e=>{if(start==null||e.target.closest('nav'))return;
+let dx=e.clientX-start;start=null;
+if(Math.abs(dx)>35){step(dx<0?1:-1)}else toggleControls()});
+if(q.get('preview')==='1')document.body.classList.add('preview');if(q.get('controls')==='1')controls.classList.add('show');render();
+})();
+</script>
+<!-- 기술 참고 https://www1.eere.energy.gov/solar/pdfs/pvmrw2011_p12_gen_johnson.pdf -->
+</body>
+</html>
