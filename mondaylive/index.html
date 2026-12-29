@@ -1,0 +1,61 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FIELDBLY · 월요 현장 수업</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e16;display:grid;place-items:center;height:100vh;overflow:hidden;color:#fafafa;font-family:'Malgun Gothic','Noto Sans KR',sans-serif}
+main{width:min(100vw,177.77778vh);aspect-ratio:16/9;position:relative;background:radial-gradient(ellipse at 100% 0%,#69ead020,transparent 52%),linear-gradient(120deg,#09232d,#0c111d);container-type:inline-size;user-select:none}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:1.5cqw;font-size:1.5cqw;letter-spacing:.05em}header{top:6%;padding-bottom:1.6cqw;border-bottom:1px solid #ffffff42}b,small{color:#69ead0;font-weight:700}header b{letter-spacing:.14em}header span{margin-left:auto}article{position:absolute;top:21%;left:5%;width:90%}small{font-size:1.75cqw}h1{white-space:pre-line;font-size:4.3cqw;line-height:1.24;letter-spacing:-.045em;margin:1.4cqw 0 2.7cqw}p{width:75%;font-size:2.05cqw;letter-spacing:-.035em;line-height:1.45;word-break:keep-all;margin:0;padding:1.23cqw 0;border-top:1px solid #ffffff26}p:last-child{color:#69ead0}footer{bottom:6%;width:64%;color:#bfccd5}i{height:.26cqw;background:#ffffff30;flex:1}i.on{background:#69ead0}
+</style><main><header><b>FIELDBLY</b>월요 현장 수업<span>이동주　 /　22:00</span></header><article></article><footer></footer></main>
+<script>
+const slides=[
+ [
+  "업무표준화",
+  "납기 변경 한 건,\n누구까지 알고 있나요?",
+  "영업팀이 받은 변경 요청을 생산팀과 출하팀까지 전달하는 법",
+  "가상 사례 · 금요일 출하를 수요일로 앞당겨 달라는 전화가 왔다."
+ ],
+ [
+  "상황 재구성",
+  "같은 주문인데 날짜가 다르다",
+  "영업  /  수요일로 변경 요청을 받았다.",
+  "생산  /  금요일 출하 기준으로 작업 중이다.",
+  "출하  /  금요일 차량을 이미 예약했다."
+ ],
+ [
+  "문제 찾기",
+  "고객에게 바로 약속해도 될까?",
+  "생산팀은 수요일 오전까지 작업을 마칠 수 있을까?",
+  "출하팀은 그날 차량을 확보할 수 있을까?",
+  "두 팀이 확인할 때까지 주문 상태는 ‘변경 요청’으로 둔다."
+ ],
+ [
+  "표준 절차",
+  "요청부터 확정까지 세 단계",
+  "접수  /  영업이 주문번호와 기존·희망 출하일을 기록한다.",
+  "검토  /  생산과 출하가 각각 가능 여부와 시간을 남긴다.",
+  "확정  /  영업이 고객과 합의한 날짜를 공용 대장에 반영한다."
+ ],
+ [
+  "기록 예시",
+  "주문 024번의 변경 이력",
+  "09:10  /  영업 접수    금요일 → 수요일 희망",
+  "09:35  /  생산 완료 예정 11시 · 출하 차량 확보 14시",
+  "09:50  /  고객 동의 완료 · 수요일 14시 출하 확정"
+ ],
+ [
+  "예외 처리",
+  "차량이 없다면 어떻게 할까?",
+  "기존 금요일 예약을 유지하고 대체 차량부터 확인한다.",
+  "수요일이 어렵다면 가능한 날짜를 고객에게 제안한다.",
+  "고객이 동의한 뒤 기존 예약을 변경하고 두 팀에 알린다."
+ ],
+ [
+  "현장 실습",
+  "내일 첫 주문으로 시험해 보자",
+  "최근 변경 주문 한 건을 골라 담당자별 기록을 대조한다.",
+  "어디서 날짜가 달라졌는지 표시하고 확인 책임자를 정한다.",
+  "다음 변경 건에서 세 팀이 같은 출하일을 말하는지 확인한다."
+ ]
+];let n=0;
+function show(k){n=Math.max(0,Math.min(slides.length-1,k));const a=document.querySelector('article'),f=document.querySelector('footer');a.replaceChildren();slides[n].forEach((v,j)=>{let e=document.createElement(j===0?'small':j===1?'h1':'p');e.textContent=v;a.append(e)});f.textContent='0'+(n+1)+' / 0'+slides.length;slides.forEach((_,j)=>{let bar=document.createElement('i');if(j<=n)bar.className='on';f.append(bar)})}
+onkeydown=e=>{let k=e.key;if(['ArrowRight','PageDown',' '].includes(k))show(n+1);if(['ArrowLeft','PageUp'].includes(k))show(n-1);if(k==='Home')show(0);if(k==='End')show(slides.length-1)};
+onclick=e=>show(n+(e.clientX<innerWidth/2?-1:1));show(0)
+</script></html>
