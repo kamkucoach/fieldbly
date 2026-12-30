@@ -35,7 +35,7 @@
         status.classList.remove('visible');
         retry.disabled = true;
         const date = koreanDate();
-        const target = new URL('walking-live/' + date + '.html', original);
+        const target = new URL((date === '20261231' ? 'walklive/' : 'walking-live/') + date + '.html', original);
         target.search = original.search;
         target.hash = original.hash;
         const probe = new URL(target);
